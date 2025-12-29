@@ -1,0 +1,91 @@
+#!/bin/bash
+
+# ===================================================================
+# MaceloSetup Deployment Script
+# Deploy the setup script to make it accessible via curl
+# ===================================================================
+
+GITHUB_REPO="marceloagentedigital/macelosetup"
+SCRIPT_URL="https://raw.githubusercontent.com/${GITHUB_REPO}/main/macelosetup.sh"
+
+echo "======================================================"
+echo "          MaceloSetup - Deployment Guide            "
+echo "======================================================"
+echo ""
+
+echo "🚀 Para disponibilizar seu script via curl, você tem algumas opções:"
+echo ""
+
+echo "1️⃣  GitHub Pages (Recomendado - Grátis)"
+echo "   - Crie repositório: https://github.com/new"
+echo "   - Nome: macelosetup"
+echo "   - Upload: macelosetup.sh e README.md"
+echo "   - Ative GitHub Pages"
+echo "   - URL final: https://raw.githubusercontent.com/marceloagentedigital/macelosetup/main/macelosetup.sh"
+echo ""
+
+echo "2️⃣  Seu próprio servidor"
+echo "   - Upload para: /var/www/html/macelosetup.sh"
+echo "   - URL final: https://marceloautomacoes.com.br/macelosetup.sh"
+echo ""
+
+echo "3️⃣  CDN/Storage Service"
+echo "   - AWS S3 + CloudFront"
+echo "   - Google Cloud Storage"
+echo "   - Cloudflare R2"
+echo ""
+
+echo "📝 Comando final para seus clientes:"
+echo ""
+echo "   curl -sSL https://setup.marceloautomacoes.com.br | bash"
+echo "   # ou"
+echo "   curl -sSL https://raw.githubusercontent.com/marceloagentedigital/macelosetup/main/macelosetup.sh | bash"
+echo ""
+
+echo "🔧 Setup rápido no seu servidor atual:"
+echo ""
+echo "# 1. Criar diretório web"
+echo "sudo mkdir -p /var/www/html/setup"
+echo ""
+echo "# 2. Copiar script"
+echo "sudo cp macelosetup.sh /var/www/html/setup/"
+echo "sudo cp README.md /var/www/html/setup/"
+echo ""
+echo "# 3. Configurar Nginx"
+echo "sudo tee /etc/nginx/sites-available/setup.marceloautomacoes.com.br << 'EOF'"
+echo "server {"
+echo "    listen 80;"
+echo "    server_name setup.marceloautomacoes.com.br;"
+echo "    root /var/www/html/setup;"
+echo "    index index.html macelosetup.sh;"
+echo ""
+echo "    location /macelosetup.sh {"
+echo "        add_header Content-Type 'text/plain';"
+echo "    }"
+echo "}"
+echo "EOF"
+echo ""
+echo "# 4. Ativar site"
+echo "sudo ln -s /etc/nginx/sites-available/setup.marceloautomacoes.com.br /etc/nginx/sites-enabled/"
+echo "sudo nginx -t && sudo systemctl reload nginx"
+echo ""
+echo "# 5. Configurar SSL"
+echo "sudo certbot --nginx -d setup.marceloautomacoes.com.br"
+echo ""
+
+echo "🎯 Após o deploy, teste com:"
+echo "   curl -sSL https://setup.marceloautomacoes.com.br/macelosetup.sh | head -10"
+echo ""
+
+echo "💡 Dica: Configure um subdomínio 'setup' no seu DNS apontando para seu servidor"
+echo "   Tipo: A"
+echo "   Nome: setup"
+echo "   Valor: [IP do seu servidor]"
+echo ""
+
+echo "✅ Vantagens do seu próprio hosting:"
+echo "   - Controle total"
+echo "   - Sem dependência externa"
+echo "   - Branding próprio"
+echo "   - Analytics personalizados"
+echo ""
